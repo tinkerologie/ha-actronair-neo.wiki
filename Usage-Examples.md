@@ -30,3 +30,23 @@ action:
       entity_id: climate.actron_air_neo
     data:
       hvac_mode: cool
+
+
+# Example 2: Adjusting Fan Speed Based on Indoor Temperature
+
+### Goal:
+Increase the fan speed to high if the indoor temperature exceeds 28°C.
+
+### Automation:
+```yaml
+alias: High Fan Speed on High Temperature
+trigger:
+  - platform: numeric_state
+    entity_id: sensor.actronair_indoor_temperature
+    above: 28
+action:
+  - service: climate.set_fan_mode
+    target:
+      entity_id: climate.actron_air_neo
+    data:
+      fan_mode: high
